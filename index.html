@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ 音效混音台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="dj-layout">
+
+    <!-- ========= 左側主要區 ========= -->
+    <div class="left-panel">
+
+        <!-- Deck A / B -->
+        <div class="dj-tracks">
+            <div class="track neon-panel">
+                <h3>🎧 Deck A</h3>
+                <div class="track-controls">
+                    <button id="playA">▶ Play</button>
+                    <button id="pauseA">⏸ Pause</button>
+                    <label>速度 Speed</label>
+                    <input type="range" id="speedA" min="0.5" max="1.5" step="0.01" value="1">
+                </div>
+                <input type="file" id="trackAFile" accept="audio/*">
+                <canvas id="waveA" width="800" height="120"></canvas>
+            </div>
+
+            <div class="track neon-panel">
+                <h3>🎧 Deck B</h3>
+                <div class="track-controls">
+                    <button id="playB">▶ Play</button>
+                    <button id="pauseB">⏸ Pause</button>
+                    <label>速度 Speed</label>
+                    <input type="range" id="speedB" min="0.5" max="1.5" step="0.01" value="1">
+                </div>
+                <input type="file" id="trackBFile" accept="audio/*">
+                <canvas id="waveB" width="800" height="120"></canvas>
+            </div>
+        </div>
+
+        <!-- Pad 區（置中） -->
+        <div class="pad-wrapper">
+            <div class="drum-container cyber-grid">
+                <button class="drum-pad cyber-pad" data-key="1">1</button>
+                <button class="drum-pad cyber-pad" data-key="2">2</button>
+                <button class="drum-pad cyber-pad" data-key="3">3</button>
+                <button class="drum-pad cyber-pad" data-key="4">4</button>
+                <button class="drum-pad cyber-pad" data-key="5">5</button>
+                <button class="drum-pad cyber-pad" data-key="6">6</button>
+                <button class="drum-pad cyber-pad" data-key="7">7</button>
+                <button class="drum-pad cyber-pad" data-key="8">8</button>
+                <button class="drum-pad cyber-pad" data-key="9">9</button>
+                <button class="drum-pad cyber-pad" data-key="0">10</button>
+                <button class="drum-pad cyber-pad" data-key="q">11</button>
+                <button class="drum-pad cyber-pad" data-key="w">12</button>
+            </div>
+        </div>
+
+        <!-- EQ -->
+        <div class="control-panel neon-panel">
+            <div class="slider-group">
+                <label>音量 Volume</label>
+                <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+            </div>
+            <div class="slider-group">
+                <label>低頻 Bass</label>
+                <input type="range" id="bass" min="-30" max="30" step="1" value="0">
+            </div>
+            <div class="slider-group">
+                <label>中頻 Mid</label>
+                <input type="range" id="mid" min="-30" max="30" step="1" value="0">
+            </div>
+            <div class="slider-group">
+                <label>高頻 Treble</label>
+                <input type="range" id="treble" min="-30" max="30" step="1" value="0">
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========= 右側效果管理 ========= -->
+    <div class="right-panel">
+        <div class="effect-manager neon-panel">
+            <h2>音效管理
+                <h4>
+                    <p>上傳自訂音效檔案
+                    <p>若無上傳則是預設音效檔案
+                </h4>
+            </h2>
+
+            <div class="effect-row"><span>1 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>2 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>3 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>4 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>5 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>6 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>7 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>8 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>9 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>10 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>11 </span> <input type="file" class="upload-effect"></div>
+            <div class="effect-row"><span>12 </span> <input type="file" class="upload-effect"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

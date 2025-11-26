@@ -1,0 +1,269 @@
+/* ========================= */
+/*       GLOBAL 全域設定      */
+/* ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Orbitron', 'Arial', sans-serif;
+    background: radial-gradient(circle at center, #0a0a0a, #000000 80%);
+    overflow-x: hidden;
+    color: #e3e3e3;
+}
+
+/* 霓虹用變數 */
+:root {
+    --neon-blue: #00eaff;
+    --neon-purple: #ff00f7;
+    --panel-bg: rgba(15, 15, 15, 0.55);
+    --border-glow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-purple);
+    --pad-size: 120px;
+}
+
+/* ========================= */
+/*       LAYOUT 佈局設定      */
+/* ========================= */
+.dj-layout {
+    display: flex;
+    gap: 40px;
+    width: 95%;
+    max-width: 1700px;
+}
+
+/* 左側區塊：上下排列置中 */
+.left-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width: 70%;
+}
+
+/* 右側固定寬度 */
+.right-panel {
+    width: 260px;
+}
+
+
+/* ========================= */
+/*       NEON PANEL 外框      */
+/* ========================= */
+.neon-panel {
+    background: var(--panel-bg);
+    border: 1px solid rgba(0, 234, 255, 0.25);
+    border-radius: 14px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(0, 234, 255, 0.2);
+    backdrop-filter: blur(6px);
+}
+
+/* 面板外框霓虹邊 */
+.neon-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 2px;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    mask: 
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+/* ========================= */
+/*      DECK 音軌面板         */
+/* ========================= */
+
+.dj-tracks {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.track h3 {
+    text-align: center;
+    margin-bottom: 12px;
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+
+.track-controls button {
+    padding: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--neon-blue);
+    border-radius: 8px;
+    color: var(--neon-blue);
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: bold;
+}
+
+.track-controls button:hover {
+    background: var(--neon-blue);
+    color: #000;
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.track-controls input[type="range"] {
+    accent-color: var(--neon-blue);
+}
+
+#waveA, #waveB {
+    width: 100%;
+    height: 120px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    margin-top: 10px;
+    box-shadow: inset 0 0 15px rgba(0,234,255,0.3);
+}
+
+
+/* ========================= */
+/*         PAD 球形按鍵        */
+/* ========================= */
+
+.pad-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.drum-container {
+    display: grid;
+    grid-template-columns: repeat(4, var(--pad-size));
+    gap: 18px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 20px;
+    background: rgba(15, 15, 20, 0.6);
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* cyber pad 按鈕 */
+.cyber-pad {
+    width: var(--pad-size);
+    height: var(--pad-size);
+    border-radius: 14px;
+    border: 2px solid rgba(0,234,255,0.25);
+    background: linear-gradient(135deg, rgba(20,20,25,0.9) 0%, rgba(45,45,55,0.9) 100%);
+    color: #fff;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* hover：霓光 */
+.cyber-pad:hover {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 12px var(--neon-purple);
+}
+
+/* active：電流脈衝 */
+.cyber-pad:active {
+    transform: scale(0.92);
+    box-shadow: 0 0 20px var(--neon-blue);
+}
+
+.cyber-pad.active {
+    animation: neonPulse 0.35s ease-out;
+}
+
+@keyframes neonPulse {
+    0% { box-shadow: 0 0 5px var(--neon-blue); }
+    50% { box-shadow: 0 0 25px var(--neon-purple); }
+    100% { box-shadow: 0 0 5px var(--neon-blue); }
+}
+
+
+/* ========================= */
+/*         CONTROL PANEL     */
+/* ========================= */
+.control-panel label {
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.slider-group input[type="range"] {
+    accent-color: var(--neon-purple);
+}
+
+
+/* ========================= */
+/*     EFFECT MANAGER 列表    */
+/* ========================= */
+
+.effect-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.effect-manager h2 {
+    text-align: center;
+    text-shadow: 0 0 10px var(--neon-purple);
+    margin-top: 0;
+}
+
+.effect-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.06);
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,234,255,0.18);
+    transition: 0.2s;
+}
+
+.effect-row:hover {
+    background: rgba(0,234,255,0.15);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.upload-effect {
+    font-size: 12px;
+    color: var(--neon-blue);
+    cursor: pointer;
+}
+
+
+/* ========================= */
+/*           RWD            */
+/* ========================= */
+
+@media (max-width: 900px) {
+    .dj-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    .right-panel {
+        width: 90%;
+    }
+}
+
+@media (max-width: 600px) {
+    .drum-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .drum-container {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
